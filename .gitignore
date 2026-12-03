@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Python
 __pycache__/
 *.py[cod]
@@ -33,3 +34,45 @@ ml_research/datasets/raw/
 .idea/
 .DS_Store
 Thumbs.db
+=======
+
+# Node.js dependencies
+node_modules/
+
+# Build files
+dist/
+build/
+.vite/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python and Machine Learning
+__pycache__/
+*.pyc
+venv/
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Test coverage
+coverage/
+
+# Temporary files
+*.tmp
+*.temp
+>>>>>>> 4e28601d819fd2f32594c4f199be337be3ead67c
