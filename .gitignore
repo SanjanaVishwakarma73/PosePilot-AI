@@ -1,5 +1,5 @@
 
-# Node.js dependencies
+# Dependencies
 node_modules/
 
 # Build files
@@ -7,12 +7,12 @@ dist/
 build/
 .vite/
 
-# Environment variables and secrets
+# Environment variables
 .env
 .env.*
 !.env.example
 
-# Python and Machine Learning
+# Python and ML
 __pycache__/
 *.pyc
 venv/
@@ -24,15 +24,15 @@ venv/
 *.log
 npm-debug.log*
 
-# IDE files
+# IDE
 .vscode/
 .idea/
 
-# Operating system files
+# Operating system
 .DS_Store
 Thumbs.db
 
-# Test coverage
+# Testing
 coverage/
 
 # Temporary files
