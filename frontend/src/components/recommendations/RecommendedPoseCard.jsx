@@ -22,12 +22,12 @@ export function RecommendedPoseCard({
   const { pose, recommendationScore, primaryReason } = item
 
   return (
-    <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/70 backdrop-blur-md transition duration-200 hover:border-violet-400/45">
+    <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface transition duration-200 hover:border-violet-400/45">
       <div>
-        <div className="relative flex h-44 items-center justify-center border-b border-white/10 bg-gradient-to-b from-zinc-950 to-zinc-900 p-3">
+        <div data-category={pose.category} className="category-tile relative flex h-44 items-center justify-center border-b border-line p-3">
           <PoseIllustration variant={pose.illustration} className="h-full w-auto" />
 
-          <span className="absolute top-2.5 left-2.5 rounded-full border border-violet-400/35 bg-violet-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-violet-100 backdrop-blur-md">
+          <span className="absolute top-2.5 left-2.5 rounded-full border border-violet-400/35 bg-pastel-lavender px-2.5 py-0.5 text-[11px] font-semibold text-violet-800">
             {recommendationScore}% Match
           </span>
 
@@ -39,10 +39,10 @@ export function RecommendedPoseCard({
                 ? `Remove ${pose.title} from favorites`
                 : `Save ${pose.title} to favorites`
             }
-            className={`absolute top-2.5 right-2.5 rounded-lg border p-1.5 backdrop-blur-md transition ${
+            className={`absolute top-2.5 right-2.5 rounded-lg border p-1.5  transition ${
               isSaved
-                ? 'border-sky-400/45 bg-sky-500/20 text-sky-200'
-                : 'border-white/10 bg-black/50 text-zinc-300 hover:text-white'
+                ? 'border-sky-400/45 bg-pastel-blue text-primary'
+                : 'border-line bg-canvas text-slate-700 hover:text-ink'
             }`}
           >
             {isSaved ? (
@@ -58,10 +58,10 @@ export function RecommendedPoseCard({
               onClick={() => onToggleLike(pose.id)}
               aria-label={`Like ${pose.title}`}
               aria-pressed={isLiked}
-              className={`rounded-md border p-1 backdrop-blur-md transition ${
+              className={`rounded-md border p-1  transition ${
                 isLiked
-                  ? 'border-emerald-400/50 bg-emerald-500/25 text-emerald-200'
-                  : 'border-white/10 bg-black/55 text-zinc-400 hover:text-white'
+                  ? 'border-emerald-400/50 bg-pastel-mint text-emerald-800'
+                  : 'border-line bg-canvas text-muted hover:text-ink'
               }`}
             >
               <ThumbsUp className="h-3.5 w-3.5" />
@@ -71,10 +71,10 @@ export function RecommendedPoseCard({
               onClick={() => onToggleDislike(pose.id)}
               aria-label={`Dislike ${pose.title}`}
               aria-pressed={isDisliked}
-              className={`rounded-md border p-1 backdrop-blur-md transition ${
+              className={`rounded-md border p-1  transition ${
                 isDisliked
-                  ? 'border-rose-400/50 bg-rose-500/25 text-rose-200'
-                  : 'border-white/10 bg-black/55 text-zinc-400 hover:text-white'
+                  ? 'border-rose-400/50 bg-rose-100 text-rose-800'
+                  : 'border-line bg-canvas text-muted hover:text-ink'
               }`}
             >
               <ThumbsDown className="h-3.5 w-3.5" />
@@ -84,19 +84,19 @@ export function RecommendedPoseCard({
 
         <div className="space-y-2.5 p-4">
           <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-            <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-zinc-300">
+            <span className="rounded-full border border-line bg-canvas px-2 py-0.5 text-slate-700">
               {pose.category}
             </span>
-            <span className="rounded-full border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 text-sky-300">
+            <span className="rounded-full border border-sky-500/25 bg-pastel-blue px-2 py-0.5 text-primary">
               {pose.difficulty}
             </span>
-            <span className="text-zinc-500">{pose.framing}</span>
+            <span className="text-muted">{pose.framing}</span>
           </div>
 
-          <h3 className="text-sm font-semibold text-white">{pose.title}</h3>
+          <h3 className="text-sm font-semibold text-ink">{pose.title}</h3>
 
-          <p className="flex items-start gap-1.5 rounded-lg border border-white/5 bg-black/25 px-2.5 py-2 text-[11px] leading-relaxed text-zinc-300">
-            <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" />
+          <p className="flex items-start gap-1.5 rounded-lg border border-line bg-canvas px-2.5 py-2 text-[11px] leading-relaxed text-slate-700">
+            <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
             <span>{primaryReason}</span>
           </p>
         </div>
@@ -108,8 +108,8 @@ export function RecommendedPoseCard({
           onClick={() => onTryPose(pose.id)}
           className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition ${
             isSelected
-              ? 'border border-sky-400/45 bg-sky-500/20 text-sky-100'
-              : 'bg-gradient-to-r from-violet-600 to-sky-500 text-white hover:brightness-110'
+              ? 'border border-sky-400/45 bg-pastel-blue text-primary'
+              : 'bg-primary text-white hover:bg-primary-hover'
           }`}
         >
           <Camera className="h-3.5 w-3.5" />
@@ -119,7 +119,7 @@ export function RecommendedPoseCard({
         <button
           type="button"
           onClick={() => onToggleSave(pose.id)}
-          className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-zinc-200 transition hover:bg-white/10"
+          className="rounded-xl border border-line bg-canvas px-3 py-2 text-xs font-medium text-slate-700 transition hover:bg-canvas"
         >
           {isSaved ? 'Saved' : 'Save'}
         </button>

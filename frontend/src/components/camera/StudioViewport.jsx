@@ -26,32 +26,32 @@ const STATUS_BADGES = {
   idle: {
     label: 'Camera Offline',
     dot: 'bg-zinc-500',
-    pill: 'border-zinc-700 bg-zinc-800/80 text-zinc-300',
+    pill: 'border-line bg-canvas text-slate-700',
   },
   requesting: {
     label: 'Connecting...',
     dot: 'bg-sky-400 animate-pulse',
-    pill: 'border-sky-500/35 bg-sky-500/15 text-sky-200',
+    pill: 'border-sky-500/35 bg-pastel-blue text-primary',
   },
   active: {
     label: 'Camera Active',
     dot: 'bg-emerald-400 animate-pulse',
-    pill: 'border-emerald-500/35 bg-emerald-500/15 text-emerald-200',
+    pill: 'border-emerald-500/35 bg-pastel-mint text-emerald-800',
   },
   denied: {
     label: 'Permission Denied',
     dot: 'bg-amber-400',
-    pill: 'border-amber-500/35 bg-amber-500/15 text-amber-200',
+    pill: 'border-amber-500/35 bg-pastel-yellow text-amber-800',
   },
   unavailable: {
     label: 'Camera Unavailable',
     dot: 'bg-rose-400',
-    pill: 'border-rose-500/35 bg-rose-500/15 text-rose-200',
+    pill: 'border-rose-500/35 bg-rose-100 text-rose-800',
   },
   error: {
     label: 'Camera Error',
     dot: 'bg-rose-400',
-    pill: 'border-rose-500/35 bg-rose-500/15 text-rose-200',
+    pill: 'border-rose-500/35 bg-rose-100 text-rose-800',
   },
 }
 
@@ -92,9 +92,9 @@ export function StudioViewport({
     status === 'denied' || status === 'unavailable' || status === 'error'
 
   return (
-    <section className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 shadow-2xl shadow-black/50 backdrop-blur-xl">
+    <section className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-slate-900/10">
       {/* Top Studio Control Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-black/30 px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-canvas px-4 py-3 sm:px-5">
         <div className="flex flex-wrap items-center gap-2.5">
           <span
             className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium ${badge.pill}`}
@@ -104,11 +104,11 @@ export function StudioViewport({
           </span>
 
           {isActive && videoInfo?.width && videoInfo?.height ? (
-            <span className="hidden text-xs font-mono text-zinc-400 sm:inline">
+            <span className="hidden text-xs font-mono text-muted sm:inline">
               {videoInfo.width}×{videoInfo.height} · Local Stream
             </span>
           ) : (
-            <span className="hidden text-xs text-zinc-400 sm:inline">
+            <span className="hidden text-xs text-muted sm:inline">
               16:9 Studio Viewfinder · Local Feed
             </span>
           )}
@@ -121,7 +121,7 @@ export function StudioViewport({
               value={selectedDeviceId}
               onChange={(e) => switchCamera(e.target.value)}
               aria-label="Select camera device"
-              className="max-w-44 rounded-xl border border-white/15 bg-zinc-900 px-2.5 py-1.5 text-xs text-zinc-200 focus:border-violet-400 focus:outline-none"
+              className="max-w-44 rounded-xl border border-line bg-surface px-2.5 py-1.5 text-xs text-slate-700 focus:border-violet-400"
             >
               {devices.map((device, index) => (
                 <option key={device.deviceId || index} value={device.deviceId}>
@@ -138,8 +138,8 @@ export function StudioViewport({
             aria-pressed={mirrored}
             className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
               mirrored
-                ? 'border-sky-400/50 bg-sky-500/20 text-sky-200'
-                : 'border-white/10 bg-white/5 text-zinc-300 hover:bg-white/10'
+                ? 'border-sky-400/50 bg-pastel-blue text-primary'
+                : 'border-line bg-canvas text-slate-700 hover:bg-canvas'
             }`}
           >
             <FlipHorizontal2 className="h-3.5 w-3.5" />
@@ -147,17 +147,18 @@ export function StudioViewport({
           </button>
 
           {/* Framing Grid Switcher */}
-          <div className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-black/40 p-1">
-            <Grid3x3 className="ml-1.5 h-3.5 w-3.5 text-sky-400" />
+          <div className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-xl border border-line bg-canvas p-1">
+            <Grid3x3 className="ml-1.5 h-3.5 w-3.5 text-primary" />
             {GRID_MODES.map((mode) => (
               <button
                 key={mode.id}
                 type="button"
                 onClick={() => onChangeGridMode(mode.id)}
+                aria-pressed={gridMode === mode.id}
                 className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                   gridMode === mode.id
-                    ? 'bg-sky-500/20 text-sky-200 ring-1 ring-sky-400/40'
-                    : 'text-zinc-400 hover:text-zinc-200'
+                    ? 'bg-pastel-blue text-primary ring-1 ring-sky-400/40'
+                    : 'text-muted hover:text-slate-700'
                 }`}
               >
                 {mode.label}
@@ -172,14 +173,14 @@ export function StudioViewport({
             aria-pressed={skeletonOverlay}
             className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
               skeletonOverlay
-                ? 'border-violet-400/50 bg-violet-500/20 text-violet-200'
-                : 'border-white/10 bg-white/5 text-zinc-300 hover:bg-white/10'
+                ? 'border-violet-400/50 bg-pastel-lavender text-violet-800'
+                : 'border-line bg-canvas text-slate-700 hover:bg-canvas'
             }`}
           >
             {skeletonOverlay ? (
-              <Eye className="h-3.5 w-3.5 text-violet-300" />
+              <Eye className="h-3.5 w-3.5 text-violet-800" />
             ) : (
-              <EyeOff className="h-3.5 w-3.5 text-zinc-400" />
+              <EyeOff className="h-3.5 w-3.5 text-muted" />
             )}
             <span>Skeleton Overlay: {skeletonOverlay ? 'On' : 'Off'}</span>
           </button>
@@ -189,7 +190,7 @@ export function StudioViewport({
             <button
               type="button"
               onClick={stopCamera}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-400/40 bg-rose-500/20 px-3.5 py-1.5 text-xs font-semibold text-rose-100 transition hover:bg-rose-500/30"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-400/40 bg-rose-100 px-3.5 py-1.5 text-xs font-semibold text-rose-800 transition hover:bg-rose-100"
             >
               <VideoOff className="h-3.5 w-3.5" />
               <span>Stop Camera</span>
@@ -198,7 +199,7 @@ export function StudioViewport({
             <button
               type="button"
               onClick={() => startCamera()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-sky-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-violet-950/40 transition hover:brightness-110"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-slate-900/10 transition hover:bg-primary-hover"
             >
               <Camera className="h-3.5 w-3.5" />
               <span>Start Camera</span>
@@ -208,7 +209,7 @@ export function StudioViewport({
       </div>
 
       {/* Main Viewfinder Canvas */}
-      <div className="relative flex aspect-video min-h-[340px] w-full items-center justify-center overflow-hidden bg-[#06070c]">
+      <div className="live-viewfinder relative flex aspect-video min-h-[300px] sm:min-h-[340px] w-full items-center justify-center overflow-hidden bg-[#06070c]">
         <div className="studio-grid-bg pointer-events-none absolute inset-0 opacity-60" />
 
         {/* Ambient Studio Glow (when camera is off) */}
@@ -241,26 +242,26 @@ export function StudioViewport({
         {/* Framing Grid Overlay (preserved over live video) */}
         {gridMode === 'thirds' && (
           <div className="pointer-events-none absolute inset-4 z-10 sm:inset-5">
-            <div className="absolute top-0 bottom-0 left-1/3 w-px bg-sky-400/35" />
-            <div className="absolute top-0 bottom-0 left-2/3 w-px bg-sky-400/35" />
-            <div className="absolute top-1/3 right-0 left-0 h-px bg-sky-400/35" />
-            <div className="absolute top-2/3 right-0 left-0 h-px bg-sky-400/35" />
+            <div className="absolute top-0 bottom-0 left-1/3 w-px viewfinder-line bg-sky-200/80" />
+            <div className="absolute top-0 bottom-0 left-2/3 w-px viewfinder-line bg-sky-200/80" />
+            <div className="absolute top-1/3 right-0 left-0 h-px viewfinder-line bg-sky-200/80" />
+            <div className="absolute top-2/3 right-0 left-0 h-px viewfinder-line bg-sky-200/80" />
           </div>
         )}
 
         {gridMode === 'golden' && (
           <div className="pointer-events-none absolute inset-4 z-10 sm:inset-5">
-            <div className="absolute top-0 bottom-0 left-[38.2%] w-px bg-violet-400/35" />
-            <div className="absolute top-0 bottom-0 left-[61.8%] w-px bg-violet-400/35" />
-            <div className="absolute top-[38.2%] right-0 left-0 h-px bg-violet-400/35" />
-            <div className="absolute top-[61.8%] right-0 left-0 h-px bg-violet-400/35" />
+            <div className="absolute top-0 bottom-0 left-[38.2%] w-px viewfinder-line bg-violet-200/80" />
+            <div className="absolute top-0 bottom-0 left-[61.8%] w-px viewfinder-line bg-violet-200/80" />
+            <div className="absolute top-[38.2%] right-0 left-0 h-px viewfinder-line bg-violet-200/80" />
+            <div className="absolute top-[61.8%] right-0 left-0 h-px viewfinder-line bg-violet-200/80" />
           </div>
         )}
 
         {gridMode === 'crosshair' && (
           <div className="pointer-events-none absolute inset-4 z-10 flex items-center justify-center sm:inset-5">
-            <div className="absolute top-0 bottom-0 left-1/2 w-px bg-white/25" />
-            <div className="absolute right-0 left-0 top-1/2 h-px bg-white/25" />
+            <div className="absolute top-0 bottom-0 left-1/2 w-px viewfinder-line bg-white/80" />
+            <div className="absolute right-0 left-0 top-1/2 h-px viewfinder-line bg-white/80" />
             <div className="h-14 w-14 rounded-full border border-sky-400/45" />
           </div>
         )}
@@ -282,6 +283,7 @@ export function StudioViewport({
             <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center opacity-40">
               <PoseIllustration
                 variant={selectedPose?.illustration || 'casual'}
+                tone="dark"
                 className="h-64 w-auto sm:h-80"
               />
             </div>
@@ -307,18 +309,18 @@ export function StudioViewport({
 
         {/* Inactive / Loading / Error Overlay Card */}
         {!isActive && (
-          <div className="relative z-20 mx-4 max-w-md rounded-2xl border border-white/10 bg-[#0b0d16]/90 p-6 text-center shadow-xl backdrop-blur-md">
+          <div className="relative z-20 mx-4 max-w-md rounded-2xl border border-line bg-surface p-6 text-center shadow-xl">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-violet-400/30 bg-gradient-to-br from-violet-500/20 to-sky-500/20">
               {isRequesting ? (
-                <Loader2 className="h-7 w-7 animate-spin text-sky-300" />
+                <Loader2 className="h-7 w-7 animate-spin text-primary" />
               ) : hasErrorState ? (
-                <AlertTriangle className="h-7 w-7 text-amber-300" />
+                <AlertTriangle className="h-7 w-7 text-amber-800" />
               ) : (
-                <CameraOff className="h-7 w-7 text-violet-300" />
+                <CameraOff className="h-7 w-7 text-violet-800" />
               )}
             </div>
 
-            <h2 className="text-lg font-semibold text-white">
+            <h2 className="text-lg font-semibold text-ink">
               {isRequesting
                 ? 'Requesting Camera Access...'
                 : hasErrorState
@@ -326,12 +328,12 @@ export function StudioViewport({
                   : 'Ready for Live Webcam Preview'}
             </h2>
 
-            <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+            <p className="mt-2 text-xs leading-relaxed text-muted">
               {isRequesting
                 ? 'Approve the browser camera permission prompt to start your local studio preview.'
                 : error
                   ? error
-                  : 'Start your webcam to preview live framing grids locally in your browser. No video or images are uploaded or stored.'}
+                  : 'Start your webcam to preview live framing grids locally in your browser. Photos stay in your browser and can be saved locally.'}
             </p>
 
             <div className="mt-5 flex flex-col items-center gap-2">
@@ -339,7 +341,7 @@ export function StudioViewport({
                 <button
                   type="button"
                   onClick={stopCamera}
-                  className="inline-flex items-center gap-2 rounded-xl border border-rose-400/40 bg-rose-500/20 px-5 py-2.5 text-sm font-semibold text-rose-100 transition hover:bg-rose-500/30"
+                  className="inline-flex items-center gap-2 rounded-xl border border-rose-400/40 bg-rose-100 px-5 py-2.5 text-sm font-semibold text-rose-800 transition hover:bg-rose-100"
                 >
                   <VideoOff className="h-4 w-4" />
                   <span>Cancel Request</span>
@@ -348,15 +350,15 @@ export function StudioViewport({
                 <button
                   type="button"
                   onClick={() => startCamera()}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:brightness-110"
+                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:bg-primary-hover"
                 >
                   <Camera className="h-4 w-4" />
                   <span>{hasErrorState ? 'Retry Camera' : 'Start Camera'}</span>
                 </button>
               )}
 
-              <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-500">
-                <ScanLine className="h-3.5 w-3.5 text-sky-400" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] text-muted">
+                <ScanLine className="h-3.5 w-3.5 text-primary" />
                 {skeletonOverlay
                   ? 'Live MediaPipe skeleton overlay will activate when camera starts'
                   : 'Skeleton overlay hidden'}
@@ -367,22 +369,22 @@ export function StudioViewport({
       </div>
 
       {/* Bottom Viewfinder Telemetry Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/40 px-4 py-2.5 text-[11px] text-zinc-400 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-canvas px-4 py-2.5 text-[11px] text-muted sm:px-5">
         <span>
           Active Grid:{' '}
-          <strong className="text-zinc-200">
+          <strong className="text-slate-700">
             {GRID_MODES.find((m) => m.id === gridMode)?.label}
           </strong>
         </span>
         <span>
           Mirror:{' '}
-          <strong className="text-zinc-200">
+          <strong className="text-slate-700">
             {mirrored ? 'Mirrored' : 'Normal'}
           </strong>
         </span>
         <span>
           Skeleton Overlay:{' '}
-          <strong className={skeletonOverlay ? 'text-violet-300' : 'text-zinc-400'}>
+          <strong className={skeletonOverlay ? 'text-violet-800' : 'text-muted'}>
             {!skeletonOverlay
               ? 'Hidden'
               : isActive
@@ -392,7 +394,7 @@ export function StudioViewport({
         </span>
         <span>
           Pose Landmarker:{' '}
-          <strong className="text-sky-300">
+          <strong className="text-primary">
             {!isActive
               ? 'Standby'
               : poseDetection?.modelStatus === 'ready'

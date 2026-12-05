@@ -1,349 +1,114 @@
-import {
-  Aperture,
-  ArrowRight,
-  Camera,
-  Compass,
-  Focus,
-  Grid3x3,
-  Layers,
-  ScanLine,
-  Sparkles,
-} from 'lucide-react'
+import { ArrowRight, Camera, Compass, Focus, Hand, ScanLine } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PoseIllustration } from '../components/common/PoseIllustration'
 import { POSE_CATEGORIES, POSES_DATA } from '../data/posesData'
 
 const FEATURES = [
-  {
-    icon: ScanLine,
-    title: 'Real-Time Pose Detection',
-    description:
-      'Designed for 33-point MediaPipe skeletal landmark extraction to track head, shoulders, torso, and limb angles.',
-    phase: 'Phase 2',
-  },
-  {
-    icon: Focus,
-    title: 'Posture Analysis',
-    description:
-      'Evaluates shoulder levelness, spine alignment, symmetry, and natural joint angles for poised photography.',
-    phase: 'Phase 2–3',
-  },
-  {
-    icon: Layers,
-    title: 'Reference Pose Matching',
-    description:
-      'Compares your live stance against curated studio reference poses with actionable limb-by-limb corrections.',
-    phase: 'Phase 3',
-  },
-  {
-    icon: Compass,
-    title: 'Camera Positioning Guidance',
-    description:
-      'Analyzes rule-of-thirds placement, headroom, subject distance, and horizon tilt for stronger compositions.',
-    phase: 'Phase 4',
-  },
+  { icon: ScanLine, title: 'Live pose feedback', description: 'See your body landmarks and get practical posture cues as you move.', color: 'bg-pastel-blue text-primary' },
+  { icon: Focus, title: 'Reference matching', description: 'Compare your stance with a reference and see where to adjust your alignment.', color: 'bg-pastel-lavender text-violet-800' },
+  { icon: Compass, title: 'Camera framing', description: 'Refine your position, headroom, and composition before you take the shot.', color: 'bg-pastel-mint text-emerald-800' },
+  { icon: Hand, title: 'Hands-free capture', description: 'Start the photo timer by pointing up. Show an open palm to cancel it.', color: 'bg-pastel-peach text-orange-800' },
 ]
 
-const HOW_IT_WORKS = [
-  {
-    step: '01',
-    title: 'Select a Reference Pose',
-    description:
-      'Browse curated poses across Portrait, Casual, Street, Travel, Professional, Sitting, and Fashion categories.',
-  },
-  {
-    step: '02',
-    title: 'Align Inside the Studio Frame',
-    description:
-      'Open the AI Studio viewfinder with Rule-of-Thirds or Golden Ratio framing guides and skeleton overlay.',
-  },
-  {
-    step: '03',
-    title: 'Follow Real-Time Guidance',
-    description:
-      'Receive posture cues and camera positioning hints once live computer vision pipelines are active.',
-  },
-  {
-    step: '04',
-    title: 'Review & Refine Sessions',
-    description:
-      'Save favorite poses to your personal Dashboard and track your improvement across upcoming phases.',
-  },
-]
-
-const CATEGORY_META = {
-  Casual: { subtitle: 'Relaxed everyday silhouettes', illustration: 'casual' },
-  Professional: { subtitle: 'Sharp studio & LinkedIn frames', illustration: 'professional' },
-  Portrait: { subtitle: 'Expressive close-up geometry', illustration: 'portrait' },
-  Street: { subtitle: 'Dynamic urban motion lines', illustration: 'street' },
-  Travel: { subtitle: 'Scenic environmental framing', illustration: 'travel' },
-  Sitting: { subtitle: 'Balanced seated compositions', illustration: 'sitting' },
-  Fashion: { subtitle: 'Editorial stance & drape', illustration: 'fashion' },
+const CATEGORY_DESCRIPTIONS = {
+  Casual: 'Everyday poses',
+  Professional: 'Polished headshots',
+  Portrait: 'Expressive close-ups',
+  Street: 'Movement and angles',
+  Travel: 'Scenic compositions',
+  Sitting: 'Seated portraits',
+  Fashion: 'Editorial silhouettes',
 }
 
 export function HomePage() {
   return (
-    <div className="relative overflow-hidden">
-      {/* Hero Section */}
-      <section className="relative border-b border-white/10">
-        <div className="studio-grid-bg pointer-events-none absolute inset-0 opacity-45" />
-        <div className="pointer-events-none absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-violet-600/20 blur-3xl" />
-        <div className="pointer-events-none absolute top-24 right-1/6 h-80 w-80 rounded-full bg-sky-500/15 blur-3xl" />
-
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
-          <div className="space-y-7 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-3.5 py-1.5 text-xs font-medium text-violet-200 backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-sky-400" />
-              <span>Your AI-powered personal photography assistant.</span>
+    <>
+      <section className="border-b border-line bg-linear-to-br from-surface to-pastel-blue/45">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_1fr] lg:gap-14 lg:px-8 lg:py-20">
+          <div>
+            <p className="mb-4 text-sm font-semibold text-primary">AI photography assistant</p>
+            <h1 className="max-w-xl text-4xl leading-[1.04] font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">
+              Find your pose.<br /> <span className="text-primary">Frame your shot.</span>
+            </h1>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-700 sm:text-lg">
+              Practice with reference poses and get live feedback on posture and framing. When you’re ready, take the photo with a hand gesture.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link to="/studio" className="button-primary"><Camera className="size-4" /> Open AI Studio</Link>
+              <Link to="/explore" className="button-secondary">Explore Poses <ArrowRight className="size-4" /></Link>
             </div>
-
-            <div className="space-y-4">
-              <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
-                Find Your Perfect{' '}
-                <span className="bg-gradient-to-r from-violet-400 via-fuchsia-300 to-sky-400 bg-clip-text text-transparent">
-                  Pose with AI
-                </span>
-              </h1>
-              <p className="max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-                PosePilot AI brings intelligent posture guidance, reference pose
-                libraries, and camera framing tools into a focused dark-studio
-                workspace built for creators and solo shoots.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                to="/studio"
-                className="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-sky-500 px-6 py-3.5 text-sm font-semibold text-white shadow-xl shadow-violet-950/50 transition hover:scale-[1.02] hover:brightness-110"
-              >
-                <Camera className="h-4 w-4" />
-                <span>Start AI Studio</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-
-              <Link
-                to="/explore"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-zinc-100 backdrop-blur-md transition hover:border-violet-400/40 hover:bg-white/10"
-              >
-                <Compass className="h-4 w-4 text-sky-400" />
-                <span>Explore Poses</span>
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-3 gap-4 border-t border-white/10 pt-6 text-xs">
-              <div>
-                <p className="font-semibold text-white">
-                  {POSE_CATEGORIES.length} Categories
-                </p>
-                <p className="mt-0.5 text-zinc-400">Curated studio styles</p>
-              </div>
-              <div>
-                <p className="font-semibold text-white">
-                  {POSES_DATA.length} Reference Poses
-                </p>
-                <p className="mt-0.5 text-zinc-400">Step-by-step cues</p>
-              </div>
-              <div>
-                <p className="font-semibold text-white">Studio Grids</p>
-                <p className="mt-0.5 text-zinc-400">Thirds & Golden Ratio</p>
-              </div>
-            </div>
+            <p className="mt-6 text-sm text-muted">{POSES_DATA.length} reference poses across {POSE_CATEGORIES.length} photography categories</p>
           </div>
 
-          {/* Photography-Inspired Hero Visual */}
-          <div className="lg:col-span-6">
-            <div className="relative mx-auto max-w-lg rounded-3xl border border-white/15 bg-zinc-900/60 p-4 shadow-2xl shadow-black/70 backdrop-blur-xl">
-              {/* Top Viewfinder Metadata Bar */}
-              <div className="mb-3 flex items-center justify-between rounded-xl border border-white/10 bg-black/50 px-4 py-2 text-[11px] font-mono text-zinc-400">
-                <span className="inline-flex items-center gap-1.5 text-zinc-200">
-                  <Aperture className="h-3.5 w-3.5 text-violet-400" />
-                  STUDIO PREVIEW
-                </span>
-                <span>16:9 · RULE OF THIRDS</span>
-                <span className="text-sky-400">PHASE 1 UI</span>
+          <div className="panel min-w-0 p-3 sm:p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-1 pb-3">
+              <span className="inline-flex items-center gap-2 text-sm font-semibold"><ScanLine className="size-4 text-primary" /> Studio preview</span>
+              <span className="rounded-full bg-pastel-blue px-3 py-1 text-xs font-medium text-primary">Reference guide</span>
+            </div>
+            <div className="studio-grid-bg relative grid h-64 place-items-center overflow-hidden rounded-xl bg-slate-900 sm:h-80">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-4 rounded-lg border border-blue-200/50">
+                <div className="absolute inset-y-0 left-1/3 w-px bg-sky-200/35" />
+                <div className="absolute inset-y-0 left-2/3 w-px bg-sky-200/35" />
+                <div className="absolute inset-x-0 top-1/3 h-px bg-sky-200/35" />
+                <div className="absolute inset-x-0 top-2/3 h-px bg-sky-200/35" />
               </div>
-
-              {/* Viewfinder Frame */}
-              <div className="relative flex h-80 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#06070c] sm:h-96">
-                <div className="studio-grid-bg pointer-events-none absolute inset-0 opacity-50" />
-                <div className="animate-studio-pulse pointer-events-none absolute h-56 w-56 rounded-full bg-violet-500/20 blur-3xl" />
-
-                {/* Rule of Thirds Hairlines */}
-                <div className="pointer-events-none absolute inset-4">
-                  <div className="absolute top-0 bottom-0 left-1/3 w-px bg-sky-400/20" />
-                  <div className="absolute top-0 bottom-0 left-2/3 w-px bg-sky-400/20" />
-                  <div className="absolute top-1/3 right-0 left-0 h-px bg-sky-400/20" />
-                  <div className="absolute top-2/3 right-0 left-0 h-px bg-sky-400/20" />
-                </div>
-
-                {/* Corner Reticles */}
-                <div className="pointer-events-none absolute inset-4">
-                  <span className="absolute top-0 left-0 h-5 w-5 border-t-2 border-l-2 border-violet-400" />
-                  <span className="absolute top-0 right-0 h-5 w-5 border-t-2 border-r-2 border-sky-400" />
-                  <span className="absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-sky-400" />
-                  <span className="absolute bottom-0 right-0 h-5 w-5 border-b-2 border-r-2 border-violet-400" />
-                </div>
-
-                <div className="animate-float-slow relative z-10 flex items-center justify-center">
-                  <PoseIllustration variant="fashion" className="h-72 w-auto" />
-                </div>
-
-                {/* Floating Studio Guide Chip */}
-                <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between rounded-xl border border-white/10 bg-black/70 px-3.5 py-2.5 text-xs backdrop-blur-md">
-                  <span className="flex items-center gap-2 text-zinc-200">
-                    <Grid3x3 className="h-4 w-4 text-sky-400" />
-                    Reference Silhouette Guide
-                  </span>
-                  <span className="rounded-md bg-violet-500/20 px-2 py-0.5 text-[11px] font-medium text-violet-200">
-                    Editorial Contrapposto
-                  </span>
-                </div>
-              </div>
+              <PoseIllustration variant="fashion" tone="dark" className="relative h-56 w-auto sm:h-72" />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-3 pb-1 text-xs text-muted">
+              <span className="font-semibold text-ink">Editorial Contrapposto</span>
+              <span>Rule of thirds</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Feature Highlights */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="max-w-2xl space-y-3">
-          <p className="text-xs font-semibold tracking-wider text-violet-400 uppercase">
-            Core Capabilities
-          </p>
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Designed like a modern photography studio
-          </h2>
-          <p className="text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Every panel in PosePilot AI is architected around real computer
-            vision workflows—cleanly separating live framing, posture alignment,
-            and reference guidance.
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map(({ icon: Icon, title, description, phase }) => (
-            <div
-              key={title}
-              className="group rounded-2xl border border-white/10 bg-zinc-900/50 p-6 backdrop-blur-md transition duration-300 hover:border-violet-400/40 hover:bg-zinc-900/80"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-violet-400/25 bg-gradient-to-br from-violet-500/20 to-sky-500/15 text-violet-300 transition group-hover:scale-105">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] text-zinc-400">
-                  {phase}
-                </span>
-              </div>
-              <h3 className="mt-5 text-base font-semibold text-white">{title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-zinc-400">
-                {description}
-              </p>
-            </div>
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8" aria-labelledby="home-capabilities">
+        <h2 id="home-capabilities" className="text-2xl font-bold tracking-tight sm:text-3xl">What you can do in the studio</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURES.map(({ icon: Icon, title, description, color }) => (
+            <article key={title} className="panel p-5 transition-shadow hover:shadow-md">
+              <span className={`grid size-11 place-items-center rounded-xl ${color}`}><Icon className="size-5" /></span>
+              <h3 className="mt-4 font-semibold">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="border-y border-white/10 bg-zinc-950/60 py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-semibold tracking-wider text-sky-400 uppercase">
-                Workflow
-              </p>
-              <h2 className="text-3xl font-bold tracking-tight text-white">
-                How PosePilot AI Works
-              </h2>
-            </div>
-            <Link
-              to="/about"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-violet-300 transition hover:text-violet-200"
-            >
-              <span>Read technical architecture</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+      <section className="border-y border-line bg-surface" aria-labelledby="home-categories">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <h2 id="home-categories" className="text-2xl font-bold tracking-tight sm:text-3xl">Browse by photography style</h2>
+            <Link to="/explore" className="button-secondary">View all poses <ArrowRight className="size-4" /></Link>
           </div>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {HOW_IT_WORKS.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-2xl border border-white/10 bg-zinc-900/50 p-6"
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+            {POSE_CATEGORIES.map((category) => (
+              <Link
+                key={category}
+                to={`/explore?category=${encodeURIComponent(category)}`}
+                data-category={category}
+                className="category-tile group flex min-w-0 flex-col justify-between gap-2 rounded-2xl border border-transparent p-3 transition hover:border-blue-300 hover:shadow-panel sm:p-4 xl:flex-row xl:items-center"
               >
-                <span className="font-mono text-sm font-bold text-sky-400">
-                  {item.step}
-                </span>
-                <h3 className="mt-3 text-base font-semibold text-white">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-400">
-                  {item.description}
-                </p>
-              </div>
+                <div>
+                  <h3 className="font-semibold">{category}</h3>
+                  <p className="mt-1 text-xs text-slate-700">{CATEGORY_DESCRIPTIONS[category]}</p>
+                </div>
+                <PoseIllustration variant={category.toLowerCase()} className="h-17 w-auto shrink-0 self-center transition-transform group-hover:-translate-y-1" />
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Photography Pose Categories */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="max-w-2xl space-y-2">
-            <p className="text-xs font-semibold tracking-wider text-violet-400 uppercase">
-              Curated Library
-            </p>
-            <h2 className="text-3xl font-bold tracking-tight text-white">
-              Photography Pose Categories
-            </h2>
-            <p className="text-sm text-zinc-400">
-              Jump straight into a style to inspect posture steps and camera
-              framing guidance.
-            </p>
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-blue-100 bg-pastel-blue/55 p-6 sm:p-8">
+          <div>
+            <h2 className="text-xl font-bold">Ready to try a pose?</h2>
+            <p className="mt-1 text-sm text-slate-700">Open the studio and select a reference to see live guidance.</p>
           </div>
-          <Link
-            to="/explore"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-zinc-200 transition hover:border-white/20 hover:bg-white/10"
-          >
-            <span>View All Poses</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {POSE_CATEGORIES.map((category) => {
-            const meta = CATEGORY_META[category]
-            const count = POSES_DATA.filter(
-              (pose) => pose.category === category,
-            ).length
-
-            return (
-              <Link
-                key={category}
-                to={`/explore?category=${encodeURIComponent(category)}`}
-                className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-zinc-900/55 p-4 transition duration-200 hover:border-sky-400/40 hover:bg-zinc-900/90"
-              >
-                <div className="flex h-20 w-16 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-zinc-950 p-1">
-                  <PoseIllustration
-                    variant={meta.illustration}
-                    className="h-full w-auto transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-semibold text-white group-hover:text-sky-300">
-                      {category}
-                    </h3>
-                    <span className="text-[11px] text-zinc-500">
-                      {count} poses
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-zinc-400">{meta.subtitle}</p>
-                </div>
-              </Link>
-            )
-          })}
+          <Link to="/studio" className="button-primary">Open AI Studio <ArrowRight className="size-4" /></Link>
         </div>
       </section>
-    </div>
+    </>
   )
 }

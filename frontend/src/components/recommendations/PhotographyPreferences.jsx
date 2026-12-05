@@ -41,14 +41,14 @@ const ORIENTATION_OPTIONS = [
 function SelectControl({ id, label, value, options, onChange }) {
   return (
     <div className="space-y-1">
-      <label htmlFor={id} className="block text-[11px] font-medium text-zinc-400">
+      <label htmlFor={id} className="block text-[11px] font-medium text-muted">
         {label}
       </label>
       <select
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-xl border border-white/15 bg-zinc-950/90 px-3 py-2 text-xs text-zinc-100 focus:border-violet-400 focus:outline-none"
+        className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs text-slate-700 focus:border-violet-400"
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>
@@ -75,10 +75,10 @@ export function PhotographyPreferences() {
     (interactionHistory?.attemptedPoseIds?.length || 0)
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-black/30 p-4 sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-        <div className="flex items-center gap-2 text-xs font-semibold text-white">
-          <SlidersHorizontal className="h-4 w-4 text-violet-400" />
+    <div className="rounded-2xl border border-line bg-canvas p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+        <div className="flex items-center gap-2 text-xs font-semibold text-ink">
+          <SlidersHorizontal className="h-4 w-4 text-violet-800" />
           <span>Photography Preferences</span>
         </div>
 
@@ -86,7 +86,7 @@ export function PhotographyPreferences() {
           <button
             type="button"
             onClick={resetPreferences}
-            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition hover:bg-white/10 hover:text-white"
+            className="inline-flex items-center gap-1 rounded-lg border border-line bg-canvas px-2.5 py-1 text-[11px] font-medium text-slate-700 transition hover:bg-canvas hover:text-ink"
           >
             <RotateCcw className="h-3 w-3" />
             <span>Reset Preferences</span>
@@ -96,7 +96,7 @@ export function PhotographyPreferences() {
             <button
               type="button"
               onClick={clearRecommendationHistory}
-              className="inline-flex items-center gap-1 rounded-lg border border-rose-400/30 bg-rose-500/10 px-2.5 py-1 text-[11px] font-medium text-rose-200 transition hover:bg-rose-500/20"
+              className="inline-flex items-center gap-1 rounded-lg border border-rose-400/30 bg-rose-100 px-2.5 py-1 text-[11px] font-medium text-rose-800 transition hover:bg-rose-100"
             >
               <Trash2 className="h-3 w-3" />
               <span>Clear History ({historyCount})</span>
@@ -143,7 +143,7 @@ export function PhotographyPreferences() {
         />
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-zinc-400">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-muted">
         <label className="inline-flex cursor-pointer items-center gap-2">
           <input
             type="checkbox"
@@ -158,7 +158,7 @@ export function PhotographyPreferences() {
             live camera view
           </span>
         </label>
-        <span className="text-zinc-500">Saved locally in your browser</span>
+        <span className="text-muted">Saved locally in your browser</span>
       </div>
     </div>
   )

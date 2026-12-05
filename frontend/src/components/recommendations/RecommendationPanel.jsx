@@ -41,31 +41,31 @@ export function RecommendationPanel({
   const dislikedSet = new Set(interactionHistory?.dislikedPoseIds || [])
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-zinc-900/60 p-6 backdrop-blur-xl">
-      <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 sm:flex-row sm:items-center">
+    <section className="panel p-4 sm:p-6">
+      <div className="flex flex-col justify-between gap-4 border-b border-line pb-5 sm:flex-row sm:items-center">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-white">
-              <Sparkles className="h-4 w-4 text-violet-400" />
+            <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
+              <Sparkles className="h-4 w-4 text-violet-800" />
               <h2>{title}</h2>
             </div>
-            <span className="rounded-full border border-sky-400/30 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-medium text-sky-200">
+            <span className="rounded-full border border-sky-400/30 bg-pastel-blue px-2.5 py-0.5 text-[11px] font-medium text-primary">
               {formatContextLabel(cameraContext)}
             </span>
             {processingTimeMs > 0 && (
-              <span className="font-mono text-[11px] text-zinc-500">
+              <span className="font-mono text-[11px] text-muted">
                 {processingTimeMs} ms
               </span>
             )}
           </div>
-          <p className="text-xs text-zinc-400">{subtitle}</p>
+          <p className="text-xs text-muted">{subtitle}</p>
         </div>
 
         <button
           type="button"
           onClick={() => setShowPreferences((prev) => !prev)}
           aria-expanded={showPreferences}
-          className="inline-flex items-center gap-1.5 self-start rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-zinc-200 transition hover:bg-white/10 sm:self-auto"
+          className="inline-flex items-center gap-1.5 self-start rounded-xl border border-line bg-canvas px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-canvas sm:self-auto"
         >
           <span>{showPreferences ? 'Hide Preferences' : 'Customize Preferences'}</span>
           {showPreferences ? (
@@ -100,11 +100,11 @@ export function RecommendationPanel({
           ))}
         </div>
       ) : (
-        <div className="mt-6 rounded-xl border border-dashed border-white/15 bg-black/25 p-8 text-center">
-          <p className="text-sm font-semibold text-zinc-200">
+        <div className="mt-6 rounded-xl border border-dashed border-line bg-canvas p-8 text-center">
+          <p className="text-sm font-semibold text-slate-700">
             No framing-compatible recommendations found
           </p>
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-muted">
             Step back so your full body is visible or adjust your photography
             preferences above.
           </p>
@@ -112,8 +112,8 @@ export function RecommendationPanel({
       )}
 
       {alternatives.length > 0 && (
-        <div className="mt-6 border-t border-white/10 pt-5">
-          <p className="mb-3 text-xs font-medium text-zinc-400">
+        <div className="mt-6 border-t border-line pt-5">
+          <p className="mb-3 text-xs font-medium text-muted">
             Additional full-body poses (step back so your feet fit in frame):
           </p>
           <div className="grid gap-4 sm:grid-cols-3">

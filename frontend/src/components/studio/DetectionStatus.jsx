@@ -1,19 +1,19 @@
 import { Activity, AlertTriangle, Loader2 } from 'lucide-react'
 
 const CAMERA_FEED_LABELS = {
-  idle: { badge: 'Standby', feed: 'Disconnected', tone: 'text-zinc-300' },
-  requesting: { badge: 'Connecting', feed: 'Requesting permission...', tone: 'text-sky-300' },
-  active: { badge: 'Live', feed: 'Connected (Local)', tone: 'text-emerald-300' },
-  denied: { badge: 'Blocked', feed: 'Permission denied', tone: 'text-amber-300' },
-  unavailable: { badge: 'Unavailable', feed: 'No camera detected', tone: 'text-rose-300' },
-  error: { badge: 'Error', feed: 'Stream error', tone: 'text-rose-300' },
+  idle: { badge: 'Standby', feed: 'Disconnected', tone: 'text-slate-700' },
+  requesting: { badge: 'Connecting', feed: 'Requesting permission...', tone: 'text-primary' },
+  active: { badge: 'Live', feed: 'Connected (Local)', tone: 'text-emerald-800' },
+  denied: { badge: 'Blocked', feed: 'Permission denied', tone: 'text-amber-800' },
+  unavailable: { badge: 'Unavailable', feed: 'No camera detected', tone: 'text-rose-800' },
+  error: { badge: 'Error', feed: 'Stream error', tone: 'text-rose-800' },
 }
 
 const POSE_MODEL_LABELS = {
-  idle: { label: 'Idle', tone: 'text-zinc-400' },
-  loading: { label: 'Loading Lite Model...', tone: 'text-sky-300' },
-  ready: { label: 'Ready', tone: 'text-emerald-300' },
-  error: { label: 'Load Error', tone: 'text-rose-300' },
+  idle: { label: 'Idle', tone: 'text-muted' },
+  loading: { label: 'Loading Lite Model...', tone: 'text-primary' },
+  ready: { label: 'Ready', tone: 'text-emerald-800' },
+  error: { label: 'Load Error', tone: 'text-rose-800' },
 }
 
 export function DetectionStatus({
@@ -41,23 +41,23 @@ export function DetectionStatus({
   const isLive = cameraStatus === 'active' && modelStatus === 'ready'
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-5 backdrop-blur-xl">
+    <div className="rounded-2xl border border-line bg-surface p-5">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-semibold text-white">
-          <Activity className="h-4 w-4 text-sky-400" />
+        <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+          <Activity className="h-4 w-4 text-primary" />
           <span>Pose Detection Status</span>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-700 bg-zinc-800 px-2.5 py-0.5 text-[11px] font-medium text-zinc-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-2.5 py-0.5 text-[11px] font-medium text-slate-700">
           {modelStatus === 'loading' && (
-            <Loader2 className="h-3 w-3 animate-spin text-sky-300" />
+            <Loader2 className="h-3 w-3 animate-spin text-primary" />
           )}
           {camMeta.badge}
         </span>
       </div>
 
       <dl className="mt-4 space-y-2 text-xs">
-        <div className="flex items-center justify-between rounded-lg border border-white/5 bg-black/25 px-3 py-2">
-          <dt className="text-zinc-400">Camera Feed</dt>
+        <div className="flex items-center justify-between rounded-lg border border-line bg-canvas px-3 py-2">
+          <dt className="text-muted">Camera Feed</dt>
           <dd className={`font-medium ${camMeta.tone}`}>
             {camMeta.feed}
             {cameraStatus === 'active' && videoInfo?.width && videoInfo?.height
@@ -66,23 +66,23 @@ export function DetectionStatus({
           </dd>
         </div>
 
-        <div className="flex items-center justify-between rounded-lg border border-white/5 bg-black/25 px-3 py-2">
-          <dt className="text-zinc-400">Pose Model (Lite)</dt>
+        <div className="flex items-center justify-between rounded-lg border border-line bg-canvas px-3 py-2">
+          <dt className="text-muted">Pose Model (Lite)</dt>
           <dd className={`font-medium ${modelMeta.tone}`}>
             {modelMeta.label}
             {delegate ? ` (${delegate})` : ''}
           </dd>
         </div>
 
-        <div className="flex items-center justify-between rounded-lg border border-white/5 bg-black/25 px-3 py-2">
-          <dt className="text-zinc-400">Person Detected</dt>
+        <div className="flex items-center justify-between rounded-lg border border-line bg-canvas px-3 py-2">
+          <dt className="text-muted">Person Detected</dt>
           <dd
             className={`font-medium ${
               !isLive
-                ? 'text-zinc-400'
+                ? 'text-muted'
                 : personDetected
-                  ? 'text-emerald-300'
-                  : 'text-amber-300'
+                  ? 'text-emerald-800'
+                  : 'text-amber-800'
             }`}
           >
             {!isLive ? '—' : personDetected ? 'Detected' : 'Not Detected'}
@@ -90,15 +90,15 @@ export function DetectionStatus({
         </div>
 
         <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-lg border border-white/5 bg-black/25 px-3 py-2">
-            <dt className="text-[11px] text-zinc-400">Visible Landmarks</dt>
-            <dd className="mt-0.5 font-mono font-semibold text-white">
+          <div className="rounded-lg border border-line bg-canvas px-3 py-2">
+            <dt className="text-[11px] text-muted">Visible Landmarks</dt>
+            <dd className="mt-0.5 font-mono font-semibold text-ink">
               {isLive ? `${visibleCount} / 33` : '0 / 33'}
             </dd>
           </div>
-          <div className="rounded-lg border border-white/5 bg-black/25 px-3 py-2">
-            <dt className="text-[11px] text-zinc-400">Avg Visibility</dt>
-            <dd className="mt-0.5 font-mono font-semibold text-sky-300">
+          <div className="rounded-lg border border-line bg-canvas px-3 py-2">
+            <dt className="text-[11px] text-muted">Avg Visibility</dt>
+            <dd className="mt-0.5 font-mono font-semibold text-primary">
               {isLive && personDetected
                 ? `${Math.round(avgVisibility * 100)}%`
                 : '—'}
@@ -107,15 +107,15 @@ export function DetectionStatus({
         </div>
 
         <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-lg border border-white/5 bg-black/25 px-3 py-2">
-            <dt className="text-[11px] text-zinc-400">Full-Body Frame</dt>
+          <div className="rounded-lg border border-line bg-canvas px-3 py-2">
+            <dt className="text-[11px] text-muted">Full-Body Frame</dt>
             <dd
               className={`mt-0.5 font-medium ${
                 !isLive || !personDetected
-                  ? 'text-zinc-400'
+                  ? 'text-muted'
                   : fullBodyVisible
-                    ? 'text-emerald-300'
-                    : 'text-amber-300'
+                    ? 'text-emerald-800'
+                    : 'text-amber-800'
               }`}
             >
               {!isLive || !personDetected
@@ -125,17 +125,17 @@ export function DetectionStatus({
                   : 'Partial'}
             </dd>
           </div>
-          <div className="rounded-lg border border-white/5 bg-black/25 px-3 py-2">
-            <dt className="text-[11px] text-zinc-400">Pose Inference</dt>
-            <dd className="mt-0.5 font-mono font-medium text-violet-300">
+          <div className="rounded-lg border border-line bg-canvas px-3 py-2">
+            <dt className="text-[11px] text-muted">Pose Inference</dt>
+            <dd className="mt-0.5 font-mono font-medium text-violet-800">
               {isLive ? `${fps} FPS · ${latencyMs} ms` : '—'}
             </dd>
           </div>
         </div>
 
-        <div className="flex items-center justify-between rounded-lg border border-white/5 bg-black/25 px-3 py-2">
-          <dt className="text-zinc-400">Skeleton Overlay</dt>
-          <dd className="font-medium text-violet-300">
+        <div className="flex items-center justify-between rounded-lg border border-line bg-canvas px-3 py-2">
+          <dt className="text-muted">Skeleton Overlay</dt>
+          <dd className="font-medium text-violet-800">
             {!skeletonOverlay
               ? 'Hidden'
               : cameraStatus === 'active'
@@ -146,8 +146,8 @@ export function DetectionStatus({
       </dl>
 
       {/* Inference Rate Selector for CPU Laptops */}
-      <div className="mt-3 flex items-center justify-between rounded-lg border border-white/5 bg-black/25 px-3 py-2 text-xs">
-        <span className="text-zinc-400">Inference Cadence</span>
+      <div className="mt-3 flex items-center justify-between rounded-lg border border-line bg-canvas px-3 py-2 text-xs">
+        <span className="text-muted">Inference Cadence</span>
         <div className="inline-flex gap-1">
           {[
             { label: 'Smooth', ms: 60 },
@@ -159,8 +159,8 @@ export function DetectionStatus({
               onClick={() => onChangePoseIntervalMs(opt.ms)}
               className={`rounded-md px-2 py-0.5 text-[11px] font-medium transition ${
                 poseIntervalMs === opt.ms
-                  ? 'bg-sky-500/20 text-sky-200 ring-1 ring-sky-400/40'
-                  : 'text-zinc-400 hover:text-zinc-200'
+                  ? 'bg-pastel-blue text-primary ring-1 ring-sky-400/40'
+                  : 'text-muted hover:text-slate-700'
               }`}
             >
               {opt.label}
@@ -170,8 +170,8 @@ export function DetectionStatus({
       </div>
 
       {modelError && (
-        <div className="mt-3 flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+        <div className="mt-3 flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-100 p-3 text-xs text-rose-800">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-800" />
           <span>{modelError}</span>
         </div>
       )}

@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 const POSE_SHAPES = {
   casual: {
     head: { cx: 100, cy: 48 },
@@ -197,7 +199,11 @@ const POSE_SHAPES = {
   },
 }
 
-export function PoseIllustration({ variant = 'casual', className = '' }) {
+export function PoseIllustration({ variant = 'casual', className = '', tone = 'light' }) {
+  const id = useId()
+  const dark = tone === 'dark'
+  const violet = dark ? '#c4b5fd' : '#6d28d9'
+  const blue = dark ? '#38bdf8' : '#1d4ed8'
   const pose = POSE_SHAPES[variant] || POSE_SHAPES.casual
   const [ls, rs] = pose.shoulders
   const [le, re] = pose.elbows
@@ -231,30 +237,30 @@ export function PoseIllustration({ variant = 'casual', className = '' }) {
       aria-hidden="true"
     >
       <defs>
-        <radialGradient id={`glow-${variant}`} cx="50%" cy="45%" r="55%">
+        <radialGradient id={`glow-${id}`} cx="50%" cy="45%" r="55%">
           <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.28" />
           <stop offset="65%" stopColor="#38bdf8" stopOpacity="0.1" />
           <stop offset="100%" stopColor="#09090f" stopOpacity="0" />
         </radialGradient>
         <linearGradient
-          id={`bone-${variant}`}
+          id={`bone-${id}`}
           x1="40"
           y1="30"
           x2="160"
           y2="240"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#c4b5fd" />
-          <stop offset="1" stopColor="#38bdf8" />
+          <stop stopColor={violet} />
+          <stop offset="1" stopColor={blue} />
         </linearGradient>
       </defs>
 
-      <rect width="200" height="265" fill={`url(#glow-${variant})`} />
+      <rect width="200" height="265" fill={`url(#glow-${id})`} />
 
       {/* Subtle framing brackets */}
       <path
         d="M20 30V18H32M168 18H180V30M180 235V247H168M32 247H20V235"
-        stroke="rgba(255,255,255,0.16)"
+        stroke={dark ? '#94a3b8' : '#64748b'}
         strokeWidth="1.5"
         strokeLinecap="round"
       />
@@ -265,7 +271,7 @@ export function PoseIllustration({ variant = 'casual', className = '' }) {
         y1="18"
         x2="67"
         y2="247"
-        stroke="rgba(255,255,255,0.06)"
+        stroke={dark ? '#334155' : '#94a3b8'}
         strokeDasharray="3 4"
       />
       <line
@@ -273,7 +279,7 @@ export function PoseIllustration({ variant = 'casual', className = '' }) {
         y1="18"
         x2="133"
         y2="247"
-        stroke="rgba(255,255,255,0.06)"
+        stroke={dark ? '#334155' : '#94a3b8'}
         strokeDasharray="3 4"
       />
       <line
@@ -281,7 +287,7 @@ export function PoseIllustration({ variant = 'casual', className = '' }) {
         y1="94"
         x2="180"
         y2="94"
-        stroke="rgba(255,255,255,0.06)"
+        stroke={dark ? '#334155' : '#94a3b8'}
         strokeDasharray="3 4"
       />
 
@@ -295,7 +301,7 @@ export function PoseIllustration({ variant = 'casual', className = '' }) {
 
       {/* Skeleton limbs */}
       <g
-        stroke={`url(#bone-${variant})`}
+        stroke={`url(#bone-${id})`}
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -320,7 +326,7 @@ export function PoseIllustration({ variant = 'casual', className = '' }) {
         cy={pose.head.cy}
         r="12"
         fill="rgba(139, 92, 246, 0.16)"
-        stroke="#c4b5fd"
+        stroke={violet}
         strokeWidth="2"
       />
 
@@ -331,8 +337,8 @@ export function PoseIllustration({ variant = 'casual', className = '' }) {
           cx={x}
           cy={y}
           r={index === 0 ? 3 : 3.2}
-          fill={index % 2 === 0 ? '#38bdf8' : '#a78bfa'}
-          stroke="#090a10"
+          fill={index % 2 === 0 ? blue : violet}
+          stroke={dark ? '#090a10' : 'white'}
           strokeWidth="1.2"
         />
       ))}

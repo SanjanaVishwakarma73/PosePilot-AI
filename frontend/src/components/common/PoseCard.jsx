@@ -2,9 +2,9 @@ import { Bookmark, BookmarkCheck, Camera, ChevronRight } from 'lucide-react'
 import { PoseIllustration } from './PoseIllustration'
 
 const DIFFICULTY_STYLES = {
-  Beginner: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
-  Intermediate: 'border-sky-500/30 bg-sky-500/10 text-sky-300',
-  Advanced: 'border-violet-500/30 bg-violet-500/10 text-violet-300',
+  Beginner: 'border-emerald-500/30 bg-pastel-mint text-emerald-800',
+  Intermediate: 'border-sky-500/30 bg-pastel-blue text-primary',
+  Advanced: 'border-violet-500/30 bg-pastel-lavender text-violet-800',
 }
 
 export function PoseCard({
@@ -16,15 +16,15 @@ export function PoseCard({
   onInspect,
 }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 backdrop-blur-md transition duration-300 hover:border-violet-400/40 hover:bg-zinc-900/80 hover:shadow-xl hover:shadow-violet-950/30">
-      <div className="relative flex h-56 items-center justify-center border-b border-white/10 bg-gradient-to-b from-zinc-950 to-zinc-900/90 p-4">
+    <article className="group flex flex-col overflow-hidden panel transition duration-300 hover:border-violet-400/40 hover:bg-surface hover:shadow-xl hover:shadow-slate-900/10">
+      <div data-category={pose.category} className="category-tile relative flex h-56 items-center justify-center border-b border-line p-4">
         <PoseIllustration
           variant={pose.illustration}
           className="h-full w-auto transition-transform duration-300 group-hover:scale-105"
         />
 
-        <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-          <span className="rounded-full border border-white/15 bg-black/50 px-2.5 py-0.5 text-[11px] font-medium text-zinc-200 backdrop-blur-md">
+        <div className="absolute top-3 right-14 left-3 flex flex-wrap gap-1.5">
+          <span className="rounded-full border border-line bg-canvas px-2.5 py-0.5 text-[11px] font-medium text-slate-700">
             {pose.category}
           </span>
           <span
@@ -40,10 +40,10 @@ export function PoseCard({
           type="button"
           onClick={() => onToggleSave(pose.id)}
           aria-label={isSaved ? `Remove ${pose.title} from saved poses` : `Save ${pose.title}`}
-          className={`absolute top-3 right-3 rounded-lg border p-2 backdrop-blur-md transition ${
+          className={`absolute top-3 right-3 rounded-lg border p-2  transition ${
             isSaved
-              ? 'border-sky-400/40 bg-sky-500/20 text-sky-300'
-              : 'border-white/10 bg-black/45 text-zinc-300 hover:border-white/25 hover:text-white'
+              ? 'border-sky-400/40 bg-pastel-blue text-primary'
+              : 'border-line bg-canvas text-slate-700 hover:border-line hover:text-ink'
           }`}
         >
           {isSaved ? (
@@ -53,7 +53,7 @@ export function PoseCard({
           )}
         </button>
 
-        <span className="absolute right-3 bottom-3 rounded-md border border-white/10 bg-black/50 px-2 py-0.5 text-[11px] text-zinc-400">
+        <span className="absolute right-3 bottom-3 rounded-md border border-line bg-canvas px-2 py-0.5 text-[11px] text-muted">
           {pose.framing}
         </span>
       </div>
@@ -61,22 +61,22 @@ export function PoseCard({
       <div className="flex flex-1 flex-col justify-between p-5">
         <div className="space-y-3">
           <div>
-            <h3 className="text-base font-semibold text-white group-hover:text-violet-200 transition">
+            <h3 className="text-base font-semibold text-ink group-hover:text-violet-800 transition">
               {pose.title}
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+            <p className="mt-1 text-xs leading-relaxed text-muted">
               {pose.summary}
             </p>
           </div>
 
-          <div className="space-y-1.5 rounded-xl border border-white/5 bg-black/25 p-3">
-            <p className="text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
+          <div className="space-y-1.5 rounded-xl border border-line bg-canvas p-3">
+            <p className="text-[11px] font-semibold tracking-wider text-muted uppercase">
               Key Pose Instructions
             </p>
-            <ul className="space-y-1 text-xs text-zinc-300">
+            <ul className="space-y-1 text-xs text-slate-700">
               {pose.instructions.slice(0, 2).map((step, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-violet-500/20 text-[10px] font-semibold text-violet-300">
+                  <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-pastel-lavender text-[10px] font-semibold text-violet-800">
                     {idx + 1}
                   </span>
                   <span className="line-clamp-2">{step}</span>
@@ -90,7 +90,7 @@ export function PoseCard({
           <button
             type="button"
             onClick={() => onInspect(pose)}
-            className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-zinc-200 transition hover:border-white/20 hover:bg-white/10 hover:text-white"
+            className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-line bg-canvas px-3 py-2 text-xs font-medium text-slate-700 transition hover:border-line hover:bg-canvas hover:text-ink"
           >
             <span>Instructions</span>
             <ChevronRight className="h-3.5 w-3.5" />
@@ -101,8 +101,8 @@ export function PoseCard({
             onClick={() => onSelectForStudio(pose.id)}
             className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
               isSelected
-                ? 'border border-sky-400/40 bg-sky-500/20 text-sky-200'
-                : 'bg-gradient-to-r from-violet-600 to-sky-500 text-white hover:brightness-110'
+                ? 'border border-sky-400/40 bg-pastel-blue text-primary'
+                : 'bg-primary text-white hover:bg-primary-hover'
             }`}
           >
             <Camera className="h-3.5 w-3.5" />

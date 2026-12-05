@@ -1,53 +1,79 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
+
+@theme {
+  --color-canvas: #F6F8FC;
+  --color-surface: #FFFFFF;
+  --color-primary: #1D4ED8;
+  --color-primary-hover: #1E40AF;
+  --color-ink: #0F172A;
+  --color-muted: #64748B;
+  --color-line: #E2E8F0;
+  --color-pastel-blue: #DBEAFE;
+  --color-pastel-lavender: #EDE9FE;
+  --color-pastel-mint: #D1FAE5;
+  --color-pastel-yellow: #FEF3C7;
+  --color-pastel-peach: #FFEDD5;
+  --shadow-panel: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px rgb(15 23 42 / 0.05);
+}
 
 @layer base {
-  :root {
-    color-scheme: dark;
-  }
+  :root { color-scheme: light; }
 
   html {
     scroll-behavior: smooth;
-    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
   }
 
   body {
-    background-color: #08090f;
-    color: #f4f4f8;
+    background: var(--color-canvas);
+    color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+  }
+
+  :where(a, button, input, select, summary):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled), select { cursor: pointer; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-@keyframes studioPulse {
-  0%, 100% {
-    opacity: 0.45;
+@layer components {
+  .panel { @apply rounded-2xl border border-line bg-surface shadow-panel; }
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover;
   }
-  50% {
-    opacity: 0.9;
+  .button-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-blue-200 hover:bg-canvas;
   }
-}
-
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
+  .category-tile {
+    background-color: var(--color-pastel-blue);
   }
-  50% {
-    transform: translateY(-6px);
+  .category-tile[data-category="Portrait"],
+  .category-tile[data-category="Fashion"] { background-color: var(--color-pastel-lavender); }
+  .category-tile[data-category="Travel"] { background-color: var(--color-pastel-mint); }
+  .category-tile[data-category="Professional"] { background-color: var(--color-pastel-yellow); }
+  .category-tile[data-category="Sitting"],
+  .category-tile[data-category="Street"] { background-color: var(--color-pastel-peach); }
+
+  .studio-grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(96 165 250 / 0.16) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(96 165 250 / 0.16) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
-}
-
-.animate-studio-pulse {
-  animation: studioPulse 3.2s ease-in-out infinite;
-}
-
-.animate-float-slow {
-  animation: floatSlow 5.5s ease-in-out infinite;
-}
-
-.studio-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(139, 92, 246, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
-  background-size: 40px 40px;
+  .viewfinder-line { box-shadow: 0 0 0 1px rgb(2 6 23 / 0.55); }
+  .live-viewfinder :focus-visible {
+    outline-color: white;
+    box-shadow: 0 0 0 5px var(--color-ink);
+  }
 }

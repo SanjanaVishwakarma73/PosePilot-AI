@@ -17,11 +17,11 @@ export function Navbar() {
   const { savedPoseIds } = usePoseLibrary()
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#090a10]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-line bg-surface">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <BrandLogo />
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
@@ -30,15 +30,15 @@ export function Navbar() {
               className={({ isActive }) =>
                 `inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-violet-500/15 text-white ring-1 ring-violet-400/40 shadow-sm shadow-violet-950/40'
-                    : 'text-zinc-400 hover:bg-white/5 hover:text-zinc-100'
+                    ? 'bg-pastel-blue text-primary'
+                    : 'text-muted hover:bg-canvas hover:text-slate-700'
                 }`
               }
             >
               <Icon className="h-4 w-4" />
               <span>{label}</span>
               {to === '/dashboard' && savedPoseIds.length > 0 && (
-                <span className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-sky-500/20 px-1.5 text-[11px] font-semibold text-sky-300 ring-1 ring-sky-400/30">
+                <span className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-pastel-blue px-1.5 text-[11px] font-semibold text-primary ring-1 ring-sky-400/30">
                   {savedPoseIds.length}
                 </span>
               )}
@@ -46,17 +46,17 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <Link
-            to="/explore"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-white/20 hover:bg-white/10 hover:text-white"
+            to="/dashboard"
+            className="hidden items-center gap-1.5 rounded-lg border border-line bg-canvas px-3 py-2 text-xs xl:inline-flex font-medium text-slate-700 transition hover:border-line hover:bg-canvas hover:text-ink"
           >
-            <Bookmark className="h-3.5 w-3.5 text-violet-400" />
+            <Bookmark className="h-3.5 w-3.5 text-violet-800" />
             <span>Saved ({savedPoseIds.length})</span>
           </Link>
           <Link
             to="/studio"
-            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-sky-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:brightness-110"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:bg-primary-hover"
           >
             <Camera className="h-4 w-4" />
             <span>Open Studio</span>
@@ -68,15 +68,16 @@ export function Navbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
-          className="inline-flex items-center justify-center rounded-lg border border-white/10 bg-white/5 p-2 text-zinc-300 transition hover:bg-white/10 hover:text-white md:hidden"
+          aria-controls="mobile-navigation"
+          className="inline-flex items-center justify-center rounded-lg border border-line bg-canvas p-2 text-slate-700 transition hover:bg-canvas hover:text-ink lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-white/10 bg-[#0b0c14]/95 px-4 py-4 backdrop-blur-xl md:hidden">
-          <nav className="flex flex-col gap-1.5" aria-label="Mobile">
+        <div className="border-t border-line bg-surface px-4 py-4 lg:hidden">
+          <nav id="mobile-navigation" className="flex flex-col gap-1.5" aria-label="Mobile">
             {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
               <NavLink
                 key={to}
@@ -86,17 +87,17 @@ export function Navbar() {
                 className={({ isActive }) =>
                   `flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition ${
                     isActive
-                      ? 'bg-violet-500/15 text-white ring-1 ring-violet-400/40'
-                      : 'text-zinc-300 hover:bg-white/5 hover:text-white'
+                      ? 'bg-pastel-blue text-primary'
+                      : 'text-slate-700 hover:bg-canvas hover:text-ink'
                   }`
                 }
               >
                 <span className="flex items-center gap-2.5">
-                  <Icon className="h-4 w-4 text-violet-400" />
+                  <Icon className="h-4 w-4 text-violet-800" />
                   {label}
                 </span>
                 {to === '/dashboard' && savedPoseIds.length > 0 && (
-                  <span className="rounded-full bg-sky-500/20 px-2 py-0.5 text-xs font-semibold text-sky-300">
+                  <span className="rounded-full bg-pastel-blue px-2 py-0.5 text-xs font-semibold text-primary">
                     {savedPoseIds.length}
                   </span>
                 )}

@@ -11,12 +11,12 @@ function getScoreStrokeClass(score) {
 
 function getScoreBadgeClass(score) {
   if (score === null || score === undefined) {
-    return 'border-zinc-700 bg-zinc-800 text-zinc-300'
+    return 'border-line bg-canvas text-slate-700'
   }
-  if (score >= 90) return 'border-emerald-500/35 bg-emerald-500/15 text-emerald-200'
-  if (score >= 75) return 'border-sky-500/35 bg-sky-500/15 text-sky-200'
-  if (score >= 50) return 'border-violet-500/35 bg-violet-500/15 text-violet-200'
-  return 'border-amber-500/35 bg-amber-500/15 text-amber-200'
+  if (score >= 90) return 'border-emerald-500/35 bg-pastel-mint text-emerald-800'
+  if (score >= 75) return 'border-sky-500/35 bg-pastel-blue text-primary'
+  if (score >= 50) return 'border-violet-500/35 bg-pastel-lavender text-violet-800'
+  return 'border-amber-500/35 bg-pastel-yellow text-amber-800'
 }
 
 function ComponentBar({ label, weightLabel, value }) {
@@ -24,14 +24,14 @@ function ComponentBar({ label, weightLabel, value }) {
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between text-[11px]">
-        <span className="text-zinc-400">
-          {label} <span className="text-zinc-500">({weightLabel})</span>
+        <span className="text-muted">
+          {label} <span className="text-muted">({weightLabel})</span>
         </span>
-        <span className="font-mono font-medium text-zinc-200">
+        <span className="font-mono font-medium text-slate-700">
           {safeVal !== null ? `${safeVal}%` : '—'}
         </span>
       </div>
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-canvas">
         <div
           className="h-full rounded-full bg-gradient-to-r from-violet-500 to-sky-400 transition-all duration-300"
           style={{ width: `${safeVal ?? 0}%` }}
@@ -59,10 +59,10 @@ export function PoseScorePanel({
       : circumference
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-zinc-900/60 p-5 backdrop-blur-xl">
+    <div className="rounded-2xl border border-line bg-surface p-5">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-semibold text-white">
-          <Award className="h-4 w-4 text-violet-400" />
+        <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+          <Award className="h-4 w-4 text-violet-800" />
           <span>Pose Match Score</span>
         </div>
         <span
@@ -75,7 +75,7 @@ export function PoseScorePanel({
       </div>
 
       {/* Circular Score Indicator + Reference Summary */}
-      <div className="mt-4 flex items-center gap-4 rounded-xl border border-white/5 bg-black/30 p-4">
+      <div className="mt-4 flex items-center gap-4 rounded-xl border border-line bg-canvas p-4">
         <div className="relative flex h-24 w-24 shrink-0 items-center justify-center">
           <svg className="h-24 w-24 -rotate-90" viewBox="0 0 96 96">
             <circle
@@ -101,23 +101,23 @@ export function PoseScorePanel({
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-2xl font-bold tracking-tight text-white">
+            <span className="text-2xl font-bold tracking-tight text-ink">
               {overallScore !== null ? overallScore : '—'}
             </span>
-            <span className="text-[10px] uppercase tracking-wider text-zinc-400">
+            <span className="text-[10px] uppercase tracking-wider text-muted">
               {overallScore !== null ? '/ 100' : 'N/A'}
             </span>
           </div>
         </div>
 
         <div className="min-w-0 flex-1 space-y-1.5 text-xs">
-          <p className="text-[11px] text-zinc-400">Reference Pose</p>
+          <p className="text-[11px] text-muted">Reference Pose</p>
           {selectedPose ? (
             <>
-              <p className="truncate font-semibold text-white">
+              <p className="truncate font-semibold text-ink">
                 {selectedPose.title}
               </p>
-              <p className="text-[11px] text-violet-300">
+              <p className="text-[11px] text-violet-800">
                 {selectedPose.category}
                 {scoreResult?.similarityBreakdown?.mirroredMatch
                   ? ' · Mirrored Match'
@@ -125,16 +125,16 @@ export function PoseScorePanel({
               </p>
             </>
           ) : (
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-muted">
               None selected —{' '}
-              <Link to="/explore" className="text-sky-400 hover:underline">
+              <Link to="/explore" className="text-primary hover:underline">
                 choose a pose
               </Link>
             </p>
           )}
 
-          <p className="text-[11px] text-zinc-500">
-            Visibility: <span className="text-zinc-300">{visibleCount}/33</span>
+          <p className="text-[11px] text-muted">
+            Visibility: <span className="text-slate-700">{visibleCount}/33</span>
             {visibleCount > 0 ? ` (${Math.round(avgVisibility * 100)}%)` : ''}
             {analysisTimeMs > 0 ? ` · ${analysisTimeMs} ms` : ''}
           </p>
@@ -143,8 +143,8 @@ export function PoseScorePanel({
 
       {/* Insufficient Visibility / No Reference / Offline Notice */}
       {scoreResult?.status === 'insufficient_visibility' && (
-        <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-100">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+        <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-pastel-yellow p-3 text-xs text-amber-800">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" />
           <span>
             Insufficient landmark visibility for this pose (missing:{' '}
             {scoreResult.missingRegions?.join(', ')}).
@@ -153,8 +153,8 @@ export function PoseScorePanel({
       )}
 
       {scoreResult?.status === 'no_reference' && (
-        <div className="mt-3 flex items-start gap-2 rounded-xl border border-sky-500/25 bg-sky-500/10 p-3 text-xs text-sky-100">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
+        <div className="mt-3 flex items-start gap-2 rounded-xl border border-sky-500/25 bg-pastel-blue p-3 text-xs text-primary">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
           <span>
             Showing live framing & stability only. Select a reference pose to
             calculate a pose match score.
@@ -187,20 +187,20 @@ export function PoseScorePanel({
       </div>
 
       {/* Prioritized Corrective Instructions */}
-      <div className="mt-4 space-y-2 border-t border-white/10 pt-4">
-        <p className="text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
+      <div className="mt-4 space-y-2 border-t border-line pt-4">
+        <p className="text-[11px] font-semibold tracking-wider text-muted uppercase">
           Corrective Guidance
         </p>
         <ul className="space-y-1.5">
           {feedback.slice(0, 3).map((item) => {
             const toneClass =
               item.tone === 'positive'
-                ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-100'
+                ? 'border-emerald-500/25 bg-pastel-mint text-emerald-800'
                 : item.tone === 'warning'
-                  ? 'border-amber-500/25 bg-amber-500/10 text-amber-100'
+                  ? 'border-amber-500/25 bg-pastel-yellow text-amber-800'
                   : item.tone === 'info'
-                    ? 'border-sky-500/25 bg-sky-500/10 text-sky-100'
-                    : 'border-white/10 bg-black/25 text-zinc-300'
+                    ? 'border-sky-500/25 bg-pastel-blue text-primary'
+                    : 'border-line bg-canvas text-slate-700'
             const Icon =
               item.tone === 'positive'
                 ? CheckCircle2
@@ -221,7 +221,7 @@ export function PoseScorePanel({
         </ul>
       </div>
 
-      <p className="mt-3 text-[10px] leading-relaxed text-zinc-500">
+      <p className="mt-3 text-[10px] leading-relaxed text-muted">
         Reference pose match only — an experimental photography guide, not a
         beauty, health, or fitness assessment.
       </p>
